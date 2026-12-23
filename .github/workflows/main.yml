@@ -11,6 +11,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -21,18 +24,16 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Extract project
+        run: |
+          mkdir project
+          unzip -q MGRI_Schedule_Cloud_Build.zip -d project
+          echo "sdk.dir=$ANDROID_HOME" > project/local.properties
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-
-      - name: Extract project
-        run: |
-          mkdir project
-          unzip -q MGRI_Schedule_Cloud_Build.zip -d project
 
       - name: Build APK
         run: gradle -p project assembleDebug
@@ -43,3 +44,4 @@ jobs:
           name: MGRI-Schedule-APK
           path: project/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
