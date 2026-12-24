@@ -40,6 +40,38 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Align Java and Kotlin JVM targets
+        run: |
+          if [ -f project/app/build.gradle ]; then
+            cat >> project/app/build.gradle <<'EOF'
+          android {
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
+              }
+              kotlinOptions {
+                  jvmTarget = '17'
+              }
+          }
+          EOF
+          elif [ -f project/app/build.gradle.kts ]; then
+            cat >> project/app/build.gradle.kts <<'EOF'
+          android {
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+              kotlinOptions {
+                  jvmTarget = "17"
+              }
+          }
+          EOF
+          else
+            echo "App Gradle build file not found"
+            find project -maxdepth 3 -type f -name 'build.gradle*'
+            exit 1
+          fi
+
       - name: Build APK
         run: gradle -p project assembleDebug
 
