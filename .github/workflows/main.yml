@@ -16,6 +16,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Java
         uses: actions/setup-java@v5
@@ -26,8 +28,8 @@ jobs:
       - name: Extract project
         run: |
           mkdir -p project
-          ls -lah
-          unzip -q MGRI_Schedule_Cloud_Build_fixed.zip -d project
+          git show 8aac607dad846a6b23edafbb8a884187a035425c:MGRI_Schedule_Cloud_Build.zip > project.zip
+          unzip -q project.zip -d project
           echo "sdk.dir=$ANDROID_HOME" > project/local.properties
 
       - name: Set up Gradle
@@ -44,4 +46,3 @@ jobs:
           name: MGRI-Schedule-APK
           path: project/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-
