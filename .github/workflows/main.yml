@@ -27,7 +27,7 @@ jobs:
       - name: Extract project
         run: |
           mkdir project
-          unzip -q MGRI_Schedule_Cloud_Build.zip -d project
+          unzip -q MGRI_Schedule_Cloud_Build_fixed.zip -d project
           echo "sdk.dir=$ANDROID_HOME" > project/local.properties
 
       - name: Set up Gradle
